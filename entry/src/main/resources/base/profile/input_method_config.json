@@ -1,0 +1,13 @@
+{
+  "inputMethod": {
+    "subtypes": [
+      {
+        "label": "Reyo AR/EN",
+        "id": "reyo_ar_en",
+        "locale": "ar-SA",
+        "mode": "lower",
+        "isAsciiCapable": true
+      }
+    ]
+  }
+}
