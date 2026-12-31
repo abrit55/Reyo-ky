@@ -17,13 +17,23 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Build HAP (requires HarmonyOS Command Line Tools configured in runner/env)
+      - name: Verify project layout
         run: |
-          echo "ضع هنا أوامر hvigorw / ohpm حسب SDK المثبت في الـ runner"
+          test -f entry/src/main/module.json5
           ls -la entry/src/main
 
+      - name: Build HAP (SDK & signing required)
+        env:
+          HOS_SDK_HOME: ${{ secrets.HOS_SDK_HOME }}
+        run: |
+          if [ -z "$HOS_SDK_HOME" ] || [ ! -x "$HOS_SDK_HOME/toolchains/hvigorw" ]; then
+            echo "HarmonyOS Command Line Tools غير مهيأة في هذا الـ runner؛ لا يمكن توليد .hap تلقائياً هنا."
+            exit 1
+          fi
+          "$HOS_SDK_HOME/toolchains/hvigorw" assembleHap --mode module -p product=default --no-daemon
+
       - name: Upload HAP Artifact
-        if: always()
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: reyo-keyboard-hap
