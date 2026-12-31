@@ -1,0 +1,30 @@
+name: Build Reyo HarmonyOS Keyboard HAP
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build HAP (requires HarmonyOS Command Line Tools configured in runner/env)
+        run: |
+          echo "ضع هنا أوامر hvigorw / ohpm حسب SDK المثبت في الـ runner"
+          ls -la entry/src/main
+
+      - name: Upload HAP Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reyo-keyboard-hap
+          path: entry/build/default/outputs/default/*.hap
